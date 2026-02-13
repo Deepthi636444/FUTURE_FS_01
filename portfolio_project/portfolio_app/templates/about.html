@@ -1,0 +1,218 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About Me - My Portfolio{% endblock %}
+
+{% block content %}
+<!-- Breadcrumb -->
+<section class="breadcrumb-section pt-5 mt-5 pb-3 bg-light">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+                <li class="breadcrumb-item active">About</li>
+            </ol>
+        </nav>
+    </div>
+</section>
+
+<!-- About Section -->
+<section class="about-section py-5">
+    <div class="container">
+        <div class="row align-items-center mb-5">
+            <div class="col-lg-4 col-md-6 text-center mb-4 mb-lg-0">
+                {% if portfolio_info.profile_image %}
+                    <img src="{{ portfolio_info.profile_image.url }}" alt="{{ portfolio_info.name }}" class="img-fluid rounded-3 shadow-lg" style="max-width: 300px;">
+                {% else %}
+                    <div class="placeholder-image rounded-3">
+                        <i class="fas fa-user-circle fa-10x text-secondary"></i>
+                    </div>
+                {% endif %}
+            </div>
+            <div class="col-lg-8 col-md-6">
+                <h1 class="section-title mb-4">About Me</h1>
+                {% if portfolio_info %}
+                    <p class="lead">{{ portfolio_info.bio }}</p>
+                    <div class="row mt-4">
+                        <div class="col-md-6 mb-3">
+                            <div class="card shadow-sm border-0 h-100" style="background: linear-gradient(135deg, rgba(13, 110, 253, 0.1), rgba(13, 202, 240, 0.1));">
+                                <div class="card-body">
+                                    <h5 class="card-title"><i class="fas fa-briefcase me-2 text-primary"></i>Current Role</h5>
+                                    <p class="mb-0">{{ portfolio_info.title }}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="card shadow-sm border-0 h-100" style="background: linear-gradient(135deg, rgba(25, 135, 84, 0.1), rgba(13, 202, 240, 0.1));">
+                                <div class="card-body">
+                                    <h5 class="card-title"><i class="fas fa-location-dot me-2 text-success"></i>Location</h5>
+                                    <p class="mb-0">{{ portfolio_info.location|default:"Not specified" }}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="card shadow-sm border-0 h-100" style="background: linear-gradient(135deg, rgba(220, 53, 69, 0.1), rgba(13, 202, 240, 0.1));">
+                                <div class="card-body">
+                                    <h5 class="card-title"><i class="fas fa-envelope me-2 text-danger"></i>Email</h5>
+                                    <p class="mb-0"><a href="mailto:{{ portfolio_info.email }}">{{ portfolio_info.email }}</a></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="card shadow-sm border-0 h-100" style="background: linear-gradient(135deg, rgba(255, 193, 7, 0.1), rgba(13, 202, 240, 0.1));">
+                                <div class="card-body">
+                                    <h5 class="card-title"><i class="fas fa-phone me-2 text-warning"></i>Phone</h5>
+                                    <p class="mb-0">{{ portfolio_info.phone|default:"Not provided" }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% else %}
+                    <p class="lead">Add your bio in the admin panel to display it here.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Skills Section -->
+<section class="skills-section py-5 bg-light">
+    <div class="container">
+        <h2 class="section-title text-center mb-5">Technical Skills</h2>
+        
+        <div class="row">
+            <!-- Backend Skills -->
+            {% if backend_skills %}
+                <div class="col-lg-6 mb-4">
+                    <div class="card shadow-sm border-0" style="background: linear-gradient(135deg, rgba(13, 110, 253, 0.08), rgba(13, 202, 240, 0.08));">
+                        <div class="card-body">
+                            <h4 class="mb-4 text-primary"><i class="fas fa-server me-2"></i>Backend Development</h4>
+                            {% for skill in backend_skills %}
+                                <div class="skill-item">
+                                    <div class="d-flex justify-content-between mb-3">
+                                        <span class="fw-bold text-dark">{{ skill.name }}</span>
+                                        <span class="badge bg-primary">{{ skill.proficiency }}%</span>
+                                    </div>
+                                    <div class="progress" style="height: 12px;">
+                                        <div class="progress-bar" role="progressbar" style="width: {{ skill.proficiency }}%;" aria-valuenow="{{ skill.proficiency }}" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+            
+            <!-- Frontend Skills -->
+            {% if frontend_skills %}
+                <div class="col-lg-6 mb-4">
+                    <div class="card shadow-sm border-0" style="background: linear-gradient(135deg, rgba(25, 135, 84, 0.08), rgba(13, 202, 240, 0.08));">
+                        <div class="card-body">
+                            <h4 class="mb-4 text-success"><i class="fas fa-code me-2"></i>Frontend Development</h4>
+                            {% for skill in frontend_skills %}
+                                <div class="skill-item">
+                                    <div class="d-flex justify-content-between mb-3">
+                                        <span class="fw-bold text-dark">{{ skill.name }}</span>
+                                        <span class="badge bg-success">{{ skill.proficiency }}%</span>
+                                    </div>
+                                    <div class="progress" style="height: 12px;">
+                                        <div class="progress-bar bg-success" role="progressbar" style="width: {{ skill.proficiency }}%;" aria-valuenow="{{ skill.proficiency }}" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="row mt-4">
+            <!-- Database Skills -->
+            {% if database_skills %}
+                <div class="col-lg-6 mb-4">
+                    <div class="card shadow-sm border-0" style="background: linear-gradient(135deg, rgba(13, 202, 240, 0.08), rgba(13, 110, 253, 0.08));">
+                        <div class="card-body">
+                            <h4 class="mb-4 text-info"><i class="fas fa-database me-2"></i>Database & Tools</h4>
+                            {% for skill in database_skills %}
+                                <div class="skill-item">
+                                    <div class="d-flex justify-content-between mb-3">
+                                        <span class="fw-bold text-dark">{{ skill.name }}</span>
+                                        <span class="badge bg-info">{{ skill.proficiency }}%</span>
+                                    </div>
+                                    <div class="progress" style="height: 12px;">
+                                        <div class="progress-bar bg-info" role="progressbar" style="width: {{ skill.proficiency }}%;" aria-valuenow="{{ skill.proficiency }}" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+
+            <!-- Tools & Technologies -->
+            {% if tools_skills %}
+                <div class="col-lg-6 mb-4">
+                    <div class="card shadow-sm border-0" style="background: linear-gradient(135deg, rgba(255, 193, 7, 0.08), rgba(13, 110, 253, 0.08));">
+                        <div class="card-body">
+                            <h4 class="mb-4 text-warning"><i class="fas fa-tools me-2"></i>Tools & Technologies</h4>
+                            {% for skill in tools_skills %}
+                                <div class="skill-item">
+                                    <div class="d-flex justify-content-between mb-3">
+                                        <span class="fw-bold text-dark">{{ skill.name }}</span>
+                                        <span class="badge bg-warning text-dark">{{ skill.proficiency }}%</span>
+                                    </div>
+                                    <div class="progress" style="height: 12px;">
+                                        <div class="progress-bar bg-warning" role="progressbar" style="width: {{ skill.proficiency }}%;" aria-valuenow="{{ skill.proficiency }}" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<!-- Career Objective Section -->
+<section class="py-5" style="background: linear-gradient(135deg, rgba(13, 110, 253, 0.03), rgba(13, 202, 240, 0.03));">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <h2 class="section-title text-center mb-5">Career Objective</h2>
+                <div class="card shadow-lg border-0" style="background: linear-gradient(135deg, white 0%, rgba(13, 110, 253, 0.02) 100%);">
+                    <div class="card-body p-5">
+                        <div class="mb-4">
+                            <i class="fas fa-lightbulb fa-2x text-warning mb-3"></i>
+                            <p class="lead fw-bold text-primary mb-3">
+                                🚀 Passionate full-stack developer with expertise in building robust, scalable web applications
+                            </p>
+                        </div>
+                        <p class="mb-3">
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Dedicated to writing clean code and staying updated with the latest technologies
+                        </p>
+                        <p class="mb-3">
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Seeking opportunities to contribute to innovative projects and collaborate with talented teams
+                        </p>
+                        <p class="mb-0">
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            My goal is to leverage technical skills and creativity to solve real-world problems and create digital solutions that make a positive impact
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="cta-section py-5 bg-primary text-white">
+    <div class="container text-center">
+        <h2 class="mb-3">Let's Work Together</h2>
+        <p class="lead mb-4">If you like what you see, feel free to reach out and let's discuss how I can help you.</p>
+        <a href="{% url 'contact' %}" class="btn btn-light btn-lg">Contact Me</a>
+    </div>
+</section>
+{% endblock %}

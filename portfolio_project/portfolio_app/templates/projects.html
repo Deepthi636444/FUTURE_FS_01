@@ -1,0 +1,125 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load custom_filters %}
+
+{% block title %}Projects - My Portfolio{% endblock %}
+
+{% block content %}
+<!-- Breadcrumb -->
+<section class="breadcrumb-section pt-5 mt-5 pb-3 bg-light">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+                <li class="breadcrumb-item active">Projects</li>
+            </ol>
+        </nav>
+    </div>
+</section>
+
+<!-- Projects Section -->
+<section class="projects-section py-5">
+    <div class="container">
+        <h1 class="section-title text-center mb-5">My Projects</h1>
+        
+        {% if projects %}
+            <div class="row g-4">
+                {% for project in projects %}
+                    <div class="col-lg-4 col-md-6">
+                        <div class="card project-card h-100 shadow-sm hover-lift">
+                            {% if project.image %}
+                                <img src="{{ project.image.url }}" class="card-img-top project-image" alt="{{ project.title }}" style="height: 250px; object-fit: cover;">
+                            {% else %}
+                                <div class="placeholder-project-image" style="height: 250px;">
+                                    <i class="fas fa-image fa-5x text-muted"></i>
+                                </div>
+                            {% endif %}
+                            <div class="card-body">
+                                <h5 class="card-title">{{ project.title }}</h5>
+                                <p class="card-text text-muted">{{ project.description }}</p>
+                                <div class="tags mb-3">
+                                    {% for tech in project.technologies|split:"," %}
+                                        <span class="badge bg-primary me-1 mb-1">{{ tech|strip }}</span>
+                                    {% endfor %}
+                                </div>
+                                <small class="text-muted d-block">
+                                    <i class="fas fa-calendar"></i> {{ project.created_date|date:"M d, Y" }}
+                                </small>
+                            </div>
+                            <div class="card-footer bg-transparent border-top">
+                                <div class="btn-group w-100" role="group">
+                                    {% if project.github_link %}
+                                        <a href="{{ project.github_link }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-primary" title="View on GitHub">
+                                            <i class="fab fa-github"></i> GitHub
+                                        </a>
+                                    {% endif %}
+                                    {% if project.live_link %}
+                                        <a href="{{ project.live_link }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-success" title="View Live Demo">
+                                            <i class="fas fa-external-link-alt"></i> Live
+                                        </a>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+
+            <!-- Pagination -->
+            {% if is_paginated %}
+                <nav aria-label="Page navigation" class="mt-5">
+                    <ul class="pagination justify-content-center">
+                        {% if page_obj.has_previous %}
+                            <li class="page-item">
+                                <a class="page-link" href="?page=1" aria-label="First">
+                                    <span aria-hidden="true">&laquo;&laquo;</span>
+                                </a>
+                            </li>
+                            <li class="page-item">
+                                <a class="page-link" href="?page={{ page_obj.previous_page_number }}" aria-label="Previous">
+                                    <span aria-hidden="true">&laquo;</span>
+                                </a>
+                            </li>
+                        {% endif %}
+
+                        {% for num in page_obj.paginator.page_range %}
+                            {% if page_obj.number == num %}
+                                <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+                            {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                                <li class="page-item"><a class="page-link" href="?page={{ num }}">{{ num }}</a></li>
+                            {% endif %}
+                        {% endfor %}
+
+                        {% if page_obj.has_next %}
+                            <li class="page-item">
+                                <a class="page-link" href="?page={{ page_obj.next_page_number }}" aria-label="Next">
+                                    <span aria-hidden="true">&raquo;</span>
+                                </a>
+                            </li>
+                            <li class="page-item">
+                                <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}" aria-label="Last">
+                                    <span aria-hidden="true">&raquo;&raquo;</span>
+                                </a>
+                            </li>
+                        {% endif %}
+                    </ul>
+                </nav>
+            {% endif %}
+        {% else %}
+            <div class="alert alert-info text-center">
+                <h4>No Projects Yet</h4>
+                <p>Check back soon for my latest work and projects!</p>
+            </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Call to Action Section -->
+<section class="cta-section py-5 bg-primary text-white">
+    <div class="container text-center">
+        <h2 class="mb-3">Interested in My Work?</h2>
+        <p class="lead mb-4">Let's discuss your next project or collaboration opportunity.</p>
+        <a href="{% url 'contact' %}" class="btn btn-light btn-lg">Get in Touch</a>
+    </div>
+</section>
+{% endblock %}

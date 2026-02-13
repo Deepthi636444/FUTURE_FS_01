@@ -1,0 +1,128 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load custom_filters %}
+
+{% block title %}Home - My Portfolio{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container-fluid px-0">
+        <div class="hero-content">
+            <div class="row align-items-center min-vh-100">
+                <div class="col-lg-6 col-md-12 order-lg-1 order-md-2 text-center text-lg-start">
+                    <div class="hero-text">
+                        {% if portfolio_info %}
+                            <h1 class="hero-title animate-fade-in">
+                                Hi, I'm <span class="text-primary">{{ portfolio_info.name }}</span>
+                            </h1>
+                            <p class="hero-subtitle animate-fade-in-delay-1">{{ portfolio_info.title }}</p>
+                            <p class="hero-description animate-fade-in-delay-2">
+                                {{ portfolio_info.bio }}
+                            </p>
+                        {% else %}
+                            <h1 class="hero-title animate-fade-in">
+                                Hi, I'm <span class="text-primary">Your Name</span>
+                            </h1>
+                            <p class="hero-subtitle animate-fade-in-delay-1">Full Stack Developer</p>
+                            <p class="hero-description animate-fade-in-delay-2">
+                                Welcome to my professional portfolio. I'm passionate about creating beautiful and functional web experiences.
+                            </p>
+                        {% endif %}
+                        <div class="hero-buttons animate-fade-in-delay-3">
+                            <a href="{% url 'about' %}" class="btn btn-primary btn-lg me-3">Learn More</a>
+                            <a href="{% url 'contact' %}" class="btn btn-outline-primary btn-lg">Get in Touch</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 col-md-12 order-lg-2 order-md-1 text-center animate-slide-in">
+                    <div class="hero-image">
+                        {% if portfolio_info.profile_image %}
+                            <img src="{{ portfolio_info.profile_image.url }}" alt="{{ portfolio_info.name }}" class="img-fluid rounded-circle shadow-lg profile-img">
+                        {% else %}
+                            <div class="placeholder-image rounded-circle">
+                                <i class="fas fa-user-circle fa-10x"></i>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Projects Section -->
+<section class="py-5 bg-light" id="featured-projects">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Featured Projects</h2>
+            <p class="section-subtitle">Explore some of my recent work</p>
+        </div>
+        
+        {% if featured_projects %}
+            <div class="row g-4">
+                {% for project in featured_projects %}
+                    <div class="col-lg-4 col-md-6">
+                        <div class="card project-card h-100 shadow-sm hover-lift">
+                            {% if project.image %}
+                                <img src="{{ project.image.url }}" class="card-img-top project-image" alt="{{ project.title }}">
+                            {% else %}
+                                <div class="placeholder-project-image">
+                                    <i class="fas fa-image fa-3x"></i>
+                                </div>
+                            {% endif %}
+                            <div class="card-body">
+                                <h5 class="card-title">{{ project.title }}</h5>
+                                <p class="card-text text-muted">{{ project.description|truncatewords:20 }}</p>
+                                <div class="tags mb-3">
+                                    {% for tech in project.technologies|split:"," %}
+                                        <span class="badge bg-primary">{{ tech|strip }}</span>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            <div class="card-footer bg-transparent border-top">
+                                <div class="btn-group w-100" role="group">
+                                    {% if project.github_link %}
+                                        <a href="{{ project.github_link }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-primary">
+                                            <i class="fab fa-github"></i> GitHub
+                                        </a>
+                                    {% endif %}
+                                    {% if project.live_link %}
+                                        <a href="{{ project.live_link }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-success">
+                                            <i class="fas fa-external-link-alt"></i> Live
+                                        </a>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+            <div class="text-center mt-5">
+                <a href="{% url 'projects' %}" class="btn btn-primary btn-lg">View All Projects</a>
+            </div>
+        {% else %}
+            <div class="alert alert-info text-center">
+                <p>No projects added yet. Check back soon!</p>
+            </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Call to Action Section -->
+<section class="cta-section py-5 bg-primary text-white">
+    <div class="container text-center">
+        <h2 class="mb-3">Ready to Work Together?</h2>
+        <p class="lead mb-4">Let's create something amazing together. Get in touch with me today.</p>
+        <a href="{% url 'contact' %}" class="btn btn-light btn-lg">Start a Conversation</a>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .text-decoration-none {
+        text-decoration: none;
+    }
+</style>
+{% endblock %}

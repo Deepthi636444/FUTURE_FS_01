@@ -1,0 +1,208 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Contact Me - My Portfolio{% endblock %}
+
+{% block content %}
+<!-- Breadcrumb -->
+<section class="breadcrumb-section pt-5 mt-5 pb-3 bg-light">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+                <li class="breadcrumb-item active">Contact</li>
+            </ol>
+        </nav>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section class="contact-section py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <h1 class="section-title text-center mb-2">Get In Touch</h1>
+                <p class="text-center text-muted mb-5">Have a question or want to work together? I'd love to hear from you!</p>
+
+                <!-- Contact Information -->
+                <div class="row mb-5">
+                    {% if portfolio_info %}
+                        {% if portfolio_info.email %}
+                            <div class="col-md-4 text-center mb-3">
+                                <div class="contact-info-card">
+                                    <div class="icon-circle bg-primary text-white mb-3">
+                                        <i class="fas fa-envelope fa-2x"></i>
+                                    </div>
+                                    <h6>Email</h6>
+                                    <p>
+                                        <a href="mailto:{{ portfolio_info.email }}">{{ portfolio_info.email }}</a>
+                                    </p>
+                                </div>
+                            </div>
+                        {% endif %}
+                        {% if portfolio_info.phone %}
+                            <div class="col-md-4 text-center mb-3">
+                                <div class="contact-info-card">
+                                    <div class="icon-circle bg-success text-white mb-3">
+                                        <i class="fas fa-phone fa-2x"></i>
+                                    </div>
+                                    <h6>Phone</h6>
+                                    <p>
+                                        <a href="tel:{{ portfolio_info.phone }}">{{ portfolio_info.phone }}</a>
+                                    </p>
+                                </div>
+                            </div>
+                        {% endif %}
+                        {% if portfolio_info.location %}
+                            <div class="col-md-4 text-center mb-3">
+                                <div class="contact-info-card">
+                                    <div class="icon-circle bg-info text-white mb-3">
+                                        <i class="fas fa-location-dot fa-2x"></i>
+                                    </div>
+                                    <h6>Location</h6>
+                                    <p>{{ portfolio_info.location }}</p>
+                                </div>
+                            </div>
+                        {% endif %}
+                    {% endif %}
+                </div>
+
+                <!-- Contact Form -->
+                <div class="card shadow-lg">
+                    <div class="card-header bg-primary text-white">
+                        <h4 class="mb-0">Send Me a Message</h4>
+                    </div>
+                    <div class="card-body p-5">
+                        <form method="POST" class="contact-form" novalidate>
+                            {% csrf_token %}
+
+                            <!-- Name Field -->
+                            <div class="mb-3">
+                                <label for="{{ form.name.id_for_label }}" class="form-label fw-bold">
+                                    {{ form.name.label }}
+                                </label>
+                                {{ form.name }}
+                                {% if form.name.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {% for error in form.name.errors %}
+                                            {{ error }}
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+
+                            <!-- Email Field -->
+                            <div class="mb-3">
+                                <label for="{{ form.email.id_for_label }}" class="form-label fw-bold">
+                                    {{ form.email.label }}
+                                </label>
+                                {{ form.email }}
+                                {% if form.email.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {% for error in form.email.errors %}
+                                            {{ error }}
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+
+                            <!-- Message Field -->
+                            <div class="mb-4">
+                                <label for="{{ form.message.id_for_label }}" class="form-label fw-bold">
+                                    {{ form.message.label }}
+                                </label>
+                                {{ form.message }}
+                                {% if form.message.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {% for error in form.message.errors %}
+                                            {{ error }}
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+
+                            <!-- Non-field Errors -->
+                            {% if form.non_field_errors %}
+                                <div class="alert alert-danger" role="alert">
+                                    {% for error in form.non_field_errors %}
+                                        {{ error }}
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+
+                            <!-- Submit Button -->
+                            <button type="submit" class="btn btn-primary btn-lg w-100">
+                                <i class="fas fa-paper-plane me-2"></i> Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Social Links -->
+                {% if portfolio_info %}
+                    <div class="text-center mt-5">
+                        <h5 class="mb-3">Or Connect With Me On</h5>
+                        <div class="social-links">
+                            {% if portfolio_info.github_url %}
+                                <a href="{{ portfolio_info.github_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-secondary btn-sm me-2 mb-2">
+                                    <i class="fab fa-github"></i> GitHub
+                                </a>
+                            {% endif %}
+                            {% if portfolio_info.linkedin_url %}
+                                <a href="{{ portfolio_info.linkedin_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-secondary btn-sm me-2 mb-2">
+                                    <i class="fab fa-linkedin"></i> LinkedIn
+                                </a>
+                            {% endif %}
+                            {% if portfolio_info.twitter_url %}
+                                <a href="{{ portfolio_info.twitter_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-secondary btn-sm mb-2">
+                                    <i class="fab fa-twitter"></i> Twitter
+                                </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Response Time Notice -->
+<section class="py-4 bg-light">
+    <div class="container">
+        <div class="alert alert-info" role="alert">
+            <i class="fas fa-info-circle me-2"></i> 
+            <strong>Response Time:</strong> I typically respond to messages within 24-48 hours. Thank you for your patience!
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .icon-circle {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+    }
+
+    .contact-info-card {
+        padding: 20px;
+        border-radius: 10px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .contact-info-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .contact-form .form-control:focus {
+        border-color: #0d6efd;
+        box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+    }
+</style>
+{% endblock %}
